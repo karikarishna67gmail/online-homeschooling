@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Default & Palette 1: Royal Navy & Saffron */
+:root,
+:root[data-palette="navy-saffron"] {
+  --brand-primary: #0B1F3A;
+  --brand-primary-hover: #132E52;
+  --brand-deep: #071529;
+  --brand-primary-ink: #0B1F3A;
+  --brand-accent: #E06D1B;
+  --brand-accent-hover: #C85A11;
+  --brand-accent-ink: #C85A11;
+}
+.dark[data-palette="navy-saffron"] {
+  --brand-primary: #1D4ED8;
+  --brand-primary-hover: #2563EB;
+  --brand-deep: #061020;
+  --brand-primary-ink: #93C5FD;
+  --brand-accent: #EA580C;
+  --brand-accent-hover: #F97316;
+  --brand-accent-ink: #FB923C;
+}
+
+/* Palette 2: Tapovan Emerald & Gold */
+:root[data-palette="emerald-gold"] {
+  --brand-primary: #0F3D2E;
+  --brand-primary-hover: #16543F;
+  --brand-deep: #09271D;
+  --brand-primary-ink: #0F3D2E;
+  --brand-accent: #C58B1B;
+  --brand-accent-hover: #A67314;
+  --brand-accent-ink: #9C6F1E;
+}
+.dark[data-palette="emerald-gold"] {
+  --brand-primary: #059669;
+  --brand-primary-hover: #10B981;
+  --brand-deep: #051B14;
+  --brand-primary-ink: #6EE7B7;
+  --brand-accent: #D97706;
+  --brand-accent-hover: #F59E0B;
+  --brand-accent-ink: #FBBF24;
+}
+
+/* Palette 3: Nalanda Indigo & Terracotta */
+:root[data-palette="indigo-terracotta"] {
+  --brand-primary: #1E2761;
+  --brand-primary-hover: #2B3782;
+  --brand-deep: #131942;
+  --brand-primary-ink: #1E2761;
+  --brand-accent: #C84B31;
+  --brand-accent-hover: #AA3B24;
+  --brand-accent-ink: #B23A22;
+}
+.dark[data-palette="indigo-terracotta"] {
+  --brand-primary: #4F46E5;
+  --brand-primary-hover: #6366F1;
+  --brand-deep: #0E1333;
+  --brand-primary-ink: #A5B4FC;
+  --brand-accent: #E11D48;
+  --brand-accent-hover: #F43F5E;
+  --brand-accent-ink: #FDA4AF;
+}
+
+/* Palette 4: Kashi Crimson & Marigold */
+:root[data-palette="crimson-marigold"] {
+  --brand-primary: #5B1424;
+  --brand-primary-hover: #781D32;
+  --brand-deep: #3D0B17;
+  --brand-primary-ink: #5B1424;
+  --brand-accent: #D97706;
+  --brand-accent-hover: #B45309;
+  --brand-accent-ink: #B45309;
+}
+.dark[data-palette="crimson-marigold"] {
+  --brand-primary: #BE123C;
+  --brand-primary-hover: #E11D48;
+  --brand-deep: #290710;
+  --brand-primary-ink: #FDA4AF;
+  --brand-accent: #D97706;
+  --brand-accent-hover: #F59E0B;
+  --brand-accent-ink: #FCD34D;
+}
+
+/* Palette 5: Dakshin Teal & Amber */
+:root[data-palette="teal-amber"] {
+  --brand-primary: #0D4A54;
+  --brand-primary-hover: #13616E;
+  --brand-deep: #073138;
+  --brand-primary-ink: #0D4A54;
+  --brand-accent: #D96B27;
+  --brand-accent-hover: #B85315;
+  --brand-accent-ink: #B85315;
+}
+.dark[data-palette="teal-amber"] {
+  --brand-primary: #0D9488;
+  --brand-primary-hover: #14B8A6;
+  --brand-deep: #052227;
+  --brand-primary-ink: #5EEAD4;
+  --brand-accent: #EA580C;
+  --brand-accent-hover: #F97316;
+  --brand-accent-ink: #FDBA74;
+}
+
+/* Palette 6: Vedic Slate & Copper */
+:root[data-palette="slate-copper"] {
+  --brand-primary: #1E293B;
+  --brand-primary-hover: #334155;
+  --brand-deep: #0F172A;
+  --brand-primary-ink: #1E293B;
+  --brand-accent: #B45309;
+  --brand-accent-hover: #92400E;
+  --brand-accent-ink: #92400E;
+}
+.dark[data-palette="slate-copper"] {
+  --brand-primary: #475569;
+  --brand-primary-hover: #64748B;
+  --brand-deep: #090D16;
+  --brand-primary-ink: #E2E8F0;
+  --brand-accent: #D97706;
+  --brand-accent-hover: #F59E0B;
+  --brand-accent-ink: #FBBF24;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

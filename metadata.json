@@ -1,0 +1,6 @@
+{
+  "name": "Bharat Gurukul 360",
+  "description": "AI-powered online school, homeschooling, and holistic education ecosystem combining modern academics, Hindu Gurukul wisdom, entrepreneurship, sports, and life skills.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

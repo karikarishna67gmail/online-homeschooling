@@ -1,0 +1,333 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Registry of platform super admins and school administrators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["super_admin", "school_admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile with role, age group, and parental controls.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": {
+          "type": "string",
+          "enum": [
+            "super_admin",
+            "school_admin",
+            "teacher",
+            "parent",
+            "student",
+            "homeschool_family",
+            "sports_coach",
+            "entrepreneurship_mentor",
+            "content_creator"
+          ]
+        },
+        "ageGroup": {
+          "type": "string",
+          "enum": ["3-5", "6-8", "9-11", "12-14", "15-18", "18+"]
+        },
+        "preferredLanguage": { "type": "string", "maxLength": 40 },
+        "parentalControlMode": {
+          "type": "string",
+          "enum": ["strict_child_safe", "guided_explorer", "young_entrepreneur"]
+        },
+        "subscriptionTier": {
+          "type": "string",
+          "enum": ["free_community", "gurukul_scholar", "homeschool_family_pro", "institution"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "ageGroup", "parentalControlMode", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII student gamification stats, streaks, and badges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 40 },
+        "ageGroup": { "type": "string", "enum": ["3-5", "6-8", "9-11", "12-14", "15-18", "18+"] },
+        "points": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "skillLevel": { "type": "string", "maxLength": 40 },
+        "badges": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "ageGroup", "points", "streakDays", "skillLevel", "badges", "updatedAt"]
+    },
+    "LearningCategory": {
+      "title": "LearningCategory",
+      "description": "Top-level learning domain category manageable by admins.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "subtitle": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 600 },
+        "iconKey": { "type": "string", "maxLength": 40 },
+        "orderIndex": { "type": "integer" },
+        "isPublished": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "subtitle", "description", "iconKey", "orderIndex", "isPublished", "createdBy", "createdAt", "updatedAt"]
+    },
+    "LearningSubject": {
+      "title": "LearningSubject",
+      "description": "Subject or subcategory within a learning category.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subcategory": { "type": "string", "maxLength": 100 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "ageGroups": { "type": "array" },
+        "levels": { "type": "array" },
+        "isPublished": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["categoryId", "subcategory", "name", "description", "ageGroups", "levels", "isPublished", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Structured course with age band, difficulty level, and syllabus.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ageGroup": { "type": "string", "enum": ["3-5", "6-8", "9-11", "12-14", "15-18", "18+"] },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "instructorName": { "type": "string", "maxLength": 120 },
+        "durationHours": { "type": "integer" },
+        "description": { "type": "string", "maxLength": 1000 },
+        "syllabusSummary": { "type": "string", "maxLength": 1000 },
+        "isPopular": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "categoryId", "subjectId", "ageGroup", "level", "instructorName", "durationHours", "description", "isPopular", "isPublished", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Individual lesson unit with video, PDF/document resource, and learning notes.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "orderIndex": { "type": "integer" },
+        "lessonType": { "type": "string", "enum": ["video", "reading", "live", "activity", "quiz"] },
+        "durationMinutes": { "type": "integer" },
+        "contentSummary": { "type": "string", "maxLength": 1500 },
+        "resourceUrl": { "type": "string", "maxLength": 500 },
+        "isPublished": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "title", "orderIndex", "lessonType", "durationMinutes", "contentSummary", "isPublished", "createdBy", "createdAt", "updatedAt"]
+    },
+    "LiveClass": {
+      "title": "LiveClass",
+      "description": "Scheduled live and recorded class sessions.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "subjectName": { "type": "string", "maxLength": 120 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "ageGroup": { "type": "string", "enum": ["3-5", "6-8", "9-11", "12-14", "15-18", "18+"] },
+        "scheduledTime": { "type": "string", "maxLength": 80 },
+        "durationMinutes": { "type": "integer" },
+        "status": { "type": "string", "enum": ["scheduled", "live", "recorded"] },
+        "isPublished": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subjectName", "teacherName", "ageGroup", "scheduledTime", "durationMinutes", "status", "isPublished", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Student enrollment progress, attendance, quiz scores, and teacher feedback.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "progressPercent": { "type": "integer" },
+        "completedLessonsCount": { "type": "integer" },
+        "attendancePercent": { "type": "integer" },
+        "quizScore": { "type": "integer" },
+        "teacherFeedback": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseId", "courseTitle", "progressPercent", "completedLessonsCount", "attendancePercent", "quizScore", "status", "createdAt", "updatedAt"]
+    },
+    "HomeschoolPlan": {
+      "title": "HomeschoolPlan",
+      "description": "Parent-led custom homeschooling curriculum and daily learning plan.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "childName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "ageGroup": { "type": "string", "enum": ["3-5", "6-8", "9-11", "12-14", "15-18", "18+"] },
+        "gradeLabel": { "type": "string", "maxLength": 60 },
+        "focusAreas": { "type": "array" },
+        "dailyHours": { "type": "number" },
+        "weeklyScheduleText": { "type": "string", "maxLength": 1500 },
+        "portfolioCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "paused", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "childName", "ageGroup", "gradeLabel", "focusAreas", "dailyHours", "weeklyScheduleText", "portfolioCount", "status", "createdAt", "updatedAt"]
+    },
+    "BusinessProject": {
+      "title": "BusinessProject",
+      "description": "Student mini-business venture in My Business Lab.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ventureName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 80 },
+        "problemSolved": { "type": "string", "maxLength": 500 },
+        "targetCustomers": { "type": "string", "maxLength": 200 },
+        "budgetInr": { "type": "integer" },
+        "revenueInr": { "type": "integer" },
+        "stage": { "type": "string", "enum": ["idea", "prototype", "launched", "pitched"] },
+        "mentorFeedback": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ventureName", "category", "problemSolved", "targetCustomers", "budgetInr", "revenueInr", "stage", "createdAt", "updatedAt"]
+    },
+    "SportsLog": {
+      "title": "SportsLog",
+      "description": "Sports training session and fitness achievement log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sportName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "sessionMinutes": { "type": "integer" },
+        "drillFocus": { "type": "string", "maxLength": 200 },
+        "fitnessMetric": { "type": "string", "maxLength": 120 },
+        "coachFeedback": { "type": "string", "maxLength": 400 },
+        "loggedDate": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sportName", "sessionMinutes", "drillFocus", "fitnessMetric", "loggedDate", "createdAt", "updatedAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Course or competition completion certificate.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientName": { "type": "string", "maxLength": 120 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "categoryName": { "type": "string", "maxLength": 100 },
+        "issuedBy": { "type": "string", "maxLength": 120 },
+        "issueDate": { "type": "string", "maxLength": 40 },
+        "verificationCode": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["issued", "revoked"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "recipientName", "courseTitle", "categoryName", "issuedBy", "issueDate", "verificationCode", "status", "createdAt"]
+    },
+    "AISession": {
+      "title": "AISession",
+      "description": "Saved AI Learning Assistant interaction or generated study plan.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mode": { "type": "string", "enum": ["explain", "study_plan", "quiz", "chat"] },
+        "ageGroup": { "type": "string", "enum": ["3-5", "6-8", "9-11", "12-14", "15-18", "18+"] },
+        "language": { "type": "string", "maxLength": 40 },
+        "prompt": { "type": "string", "maxLength": 1000 },
+        "responseText": { "type": "string", "maxLength": 6000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "mode", "ageGroup", "language", "prompt", "responseText", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Platform administrators indexed by Firebase Auth UID."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and parental control preferences."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII student achievement and points leaderboard."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/LearningCategory" },
+      "description": "Top-level learning domains."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/LearningSubject" },
+      "description": "Subjects and subcategories across all learning domains."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Course catalog entries."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Course lessons and uploaded learning materials."
+    },
+    "/liveClasses/{classId}": {
+      "schema": { "$ref": "#/entities/LiveClass" },
+      "description": "Live and recorded classes."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Student course progress and teacher feedback."
+    },
+    "/homeschoolPlans/{planId}": {
+      "schema": { "$ref": "#/entities/HomeschoolPlan" },
+      "description": "Homeschooling custom curriculum plans."
+    },
+    "/businessProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/BusinessProject" },
+      "description": "Entrepreneurship Lab student projects."
+    },
+    "/sportsLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SportsLog" },
+      "description": "Sports academy training and fitness logs."
+    },
+    "/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Issued completion certificates."
+    },
+    "/aiSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AISession" },
+      "description": "Saved AI assistant lessons, quizzes, and study plans."
+    }
+  }
+}
